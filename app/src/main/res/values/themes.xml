@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?><resources>
     <style name="Theme.App" parent="Theme.MaterialComponents.DayNight.NoActionBar"><item name="colorPrimary">@color/accent</item><item name="android:statusBarColor">@color/accent</item></style>
-    <style name="Theme.Splash" parent="Theme.App"><item name="android:windowBackground">#1a73e8</item><item name="android:windowFullscreen">true</item></style>
+    <style name="Theme.Splash" parent="Theme.App"><item name="android:windowBackground">#34a853</item><item name="android:windowFullscreen">true</item></style>
 </resources>

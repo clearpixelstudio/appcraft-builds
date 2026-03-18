@@ -1,9 +1,9 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.shopindia.android'
+    namespace 'com.shopindiaandroid.android'
     compileSdk 34
     defaultConfig {
-        applicationId "com.shopindia.android"
+        applicationId "com.shopindiaandroid.android"
         minSdk 24
         targetSdk 34
         versionCode 10000

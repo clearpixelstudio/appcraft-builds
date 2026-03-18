@@ -1,3 +1,3 @@
 -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
--keep class com.shopindia.android.Bridge { *; }
+-keep class com.shopindiaandroid.android.Bridge { *; }
 -keepattributes *Annotation*,SourceFile,LineNumberTable
