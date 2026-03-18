@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.shopindia.android'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.shopindia.android"
+        minSdk 24
+        targetSdk 34
+        versionCode 10000
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        debug { storeFile file('debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug; debuggable true }
+        release { signingConfig signingConfigs.debug; minifyEnabled false }
+    }
+    bundle { language { enableSplit = false }; density { enableSplit = true }; abi { enableSplit = true } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    aaptOptions { noCompress 'html','htm','js','css','json','svg','woff','woff2','ttf' }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.webkit:webkit:1.10.0'
+}
