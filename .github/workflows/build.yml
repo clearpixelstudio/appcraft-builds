@@ -22,26 +22,26 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('**/*.gradle*','**/*.properties') }}
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/*.properties') }}
           restore-keys: gradle-
 
-      - name: Accept Android SDK licenses
+      - name: Accept SDK Licenses
         run: |
           SDKMAN=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
           [ -f "$SDKMAN" ] && yes | "$SDKMAN" --licenses 2>/dev/null || true
 
-      - name: Build AAB
-        run: chmod +x gradlew && ./gradlew bundleRelease assembleDebug --no-daemon --stacktrace
+      - name: Make gradlew executable
+        run: chmod +x gradlew 2>/dev/null || true
+
+      - name: Build — bundleRelease
+        run: ./gradlew bundleRelease --no-daemon --stacktrace
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Build #${{ github.run_number }} — ShopIndia Android"
-          files: |
-            app/build/outputs/bundle/release/app-release.aab
-            app/build/outputs/apk/debug/app-debug.apk
+          name: "Build #${{ github.run_number }}"
+          files: app/build/outputs/bundle/release/app-release.aab
           fail_on_unmatched_files: false
-          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
